@@ -1,18 +1,4 @@
 rule-providers:
-  fakeip-filter:
-    type: http
-    behavior: domain
-    format: mrs
-    url: "https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs"
-    interval: 86400
-
-  trackerslist:
-    type: http
-    behavior: domain
-    format: mrs
-    url: "https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/trackerslist.mrs"
-    interval: 86400
-
   ln4_direct:
     type: http
     behavior: domain
@@ -23,12 +9,7 @@ rule-providers:
     behavior: domain
     url: https://raw.githubusercontent.com/LyntNy4n/clash_rule/refs/heads/main/ln4_no_hk.yaml
     interval: 86400
-  private:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/private.mrs
-    interval: 86400
+
   applications:
     type: http
     behavior: classical
@@ -38,7 +19,8 @@ rule-providers:
   reject:
     type: http
     behavior: domain
-    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt"
+    format: mrs
+    url: "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.mrs"
     interval: 86400
   games-cn:
     type: http

@@ -1,4 +1,4 @@
-dns:
+dns!:
   enable: true
   ipv6: true
   prefer-h3: true
@@ -6,10 +6,13 @@ dns:
   cache-algorithm: arc
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
-    - "rule-set:fakeip-filter,trackerslist"
+    - rule-set:fakeip-filter,trackerslist,private
+  default-nameserver:
+    - tls://223.5.5.5
+    - tls://119.29.29.29
   nameserver:
     - https://223.5.5.5/dns-query#h3=true
-    - https://101.101.101.101/dns-query
+    - https://doh.pub/dns-query
 
   # ip没法加no-resolve的话用下面的
   # default-nameserver:
@@ -34,12 +37,17 @@ rule-providers:
     format: mrs
     url: "https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs"
     interval: 86400
-
   trackerslist:
     type: http
     behavior: domain
     format: mrs
     url: "https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/trackerslist.mrs"
+    interval: 86400
+  private:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/private.mrs
     interval: 86400
 
 unified-delay: true
