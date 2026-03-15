@@ -28,12 +28,6 @@ rule-providers:
     format: mrs
     url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/games-cn.mrs
     interval: 86400
-  google-cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/google-cn.mrs
-    interval: 86400
   apple-cn:
     type: http
     behavior: domain
@@ -104,12 +98,6 @@ rule-providers:
     format: mrs
     url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/mediaip.mrs
     interval: 86400
-  gamesip:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/gamesip.mrs
-    interval: 86400
   telegramip:
     type: http
     behavior: ipcidr
@@ -124,7 +112,6 @@ rules:
   - RULE-SET,applications,🔗 无需代理
   - RULE-SET,reject,🛡️ 广告拦截
   - RULE-SET,games-cn,🔗 无需代理
-  - RULE-SET,google-cn,🔗 无需代理
   - RULE-SET,apple-cn,🍎 苹果服务
   - RULE-SET,onedrive,Ⓜ️ 微软云盘
   - RULE-SET,microsoft-cn,Ⓜ️ 微软服务
@@ -137,6 +124,5 @@ rules:
   - RULE-SET,privateip,🔗 无需代理,no-resolve
   - RULE-SET,cnip,🔗 无需代理,no-resolve
   - RULE-SET,mediaip,🌍 国外媒体,no-resolve
-  - RULE-SET,gamesip,🎮 国际游戏,no-resolve
   - RULE-SET,telegramip,✈️ 节点选择,no-resolve
   - MATCH,💠 容错规则
